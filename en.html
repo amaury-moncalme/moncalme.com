@@ -843,7 +843,7 @@ window.mcCabWeek = function(d){
   return n >= 0 && n % 14 === 0;
 };
 // Jours sans aucune séance (absence de Paris) — format AAAA-MM-JJ
-window.MC_OFF_DAYS = ['2026-10-27'];
+window.MC_OFF_DAYS = ['2026-10-27', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14'];
 window.mcIsOff = function(d){
   var s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   return window.MC_OFF_DAYS.indexOf(s) !== -1;
