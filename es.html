@@ -1349,6 +1349,7 @@ function mcCartError(msg){ var e = document.getElementById('cart-error'); if (!e
         <div class="wiz-nav"><button type="button" class="wiz-back" data-wiz-go="3">← Volver</button></div>
       </div>
 
+      <p class="wiz-help"><span>¿Algún problema para reservar?</span> <a href="https://wa.me/33615707974?text=Hola%20Amaury%2C%20me%20gustar%C3%ADa%20reservar%20una%20sesi%C3%B3n%20de%20Mon%20Calme." class="wiz-help-btn" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></p>
     </div>
 
     <!-- STICKY CART -->
@@ -2465,6 +2466,9 @@ window.MONCALME_DEPOSIT_AMOUNT = 20;
 .wiz-error { margin: -16px 0 0; font-size: 15.5px; color: #E3A08C; }
 [data-theme="light"] .wiz-error { color: #9A3A22; }
 .wiz-error[hidden] { display: none; }
+.wiz-help { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0; padding-top: 20px; border-top: 0.5px solid rgba(201,169,110,0.2); font-size: 15.5px; color: var(--muted); }
+.wiz-help-btn { display: inline-block; padding: 13px 22px; border: 0.5px solid var(--gold); color: var(--gold-light); font-size: 14.5px; letter-spacing: 0.06em; text-decoration: none; transition: all 0.25s; }
+.wiz-help-btn:hover { background: var(--gold); color: var(--dark); }
 
 .wiz-gift-check { margin-top: -12px; }
 .wiz-gift-note, .wiz-gift-info { font-size: 15px; color: var(--muted); font-style: italic; line-height: 1.7; margin: 0; }
@@ -2511,6 +2515,8 @@ window.MONCALME_DEPOSIT_AMOUNT = 20;
     var e = steps[n-1].querySelector('.wiz-error');
     if (!msg) { e.hidden = true; return; }
     e.textContent = msg; e.hidden = false;
+    // Sur mobile, le message peut être hors écran : on le ramène à la vue
+    e.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   function valid(n){
     if (n === 1 && !q('input[name="massage"]:checked')) return T.err1;
@@ -2657,10 +2663,10 @@ window.MONCALME_DEPOSIT_AMOUNT = 20;
   syncTotal(); syncGift();
   // Lien direct (page Offrir) : ?cadeau=1 coche « C'est pour offrir », ?voyage=dome|tendre|bugatti|moncalme choisit le voyage
   try {
-    var q = new URLSearchParams(location.search);
+    var params = new URLSearchParams(location.search);
     var g = document.getElementById('wiz-gift');
-    if (q.get('cadeau') === '1' && g && !g.checked) { g.checked = true; g.dispatchEvent(new Event('change', { bubbles: true })); }
-    var v = (q.get('voyage') || '').replace(/[^a-z]/g, '');
+    if (params.get('cadeau') === '1' && g && !g.checked) { g.checked = true; g.dispatchEvent(new Event('change', { bubbles: true })); }
+    var v = (params.get('voyage') || '').replace(/[^a-z]/g, '');
     var rv = v && document.querySelector('input[name="massage"][value="' + v + '"]');
     if (rv && !rv.checked) { rv.checked = true; rv.dispatchEvent(new Event('change', { bubbles: true })); }
   } catch (e) {}
